@@ -1,7 +1,7 @@
 // aolian-ws-mock.js
 const WebSocket = require("ws");
 
-const DEFAULT_AOLIAN_DATA = require("../defualtData");
+const DEFAULT_AOLIAN_DATA = require("./defualtData");
 
 const server = new WebSocket.Server({ port: 31212 });
 

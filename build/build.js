@@ -1,9 +1,11 @@
 // build.js
-const esbuild = require("esbuild");
+import esbuild from "esbuild";
+import path from "path";
+import fs from "fs";
 
 esbuild
   .build({
-    entryPoints: ["login.js"],
+    entryPoints: ["web/login.js"],
     bundle: true,
     outfile: "dist/aolian-logger.js",
     format: "iife",
@@ -11,4 +13,17 @@ esbuild
     platform: "browser",
     target: ["es2015"],
   })
-  .catch(() => process.exit(1));
+  .then(() => {
+    const srcHtml = path.resolve("web/index.html");
+    const destHtml = path.resolve("dist/login.html");
+
+    fs.copyFile(srcHtml, destHtml, (err) => {
+      if (err) {
+        console.error("❌ HTML 复制失败:", err);
+        process.exit(1);
+      } else {
+        console.log("✅ login.html 复制到 dist/ 完成");
+      }
+    });
+  });
+// .catch(() => process.exit(1));

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>登录认证示例</title>
+</head>
+<body>
+  <h2>认证系统</h2>
+  <input type="text">账号
+  <input type="text"> 密码
+  <button id="login-btn">登录</button>
+
+  <script src="./aolian-logger.js"></script>
+
+  <script>
+    let challenge = null;
+    console.log('AoLianLogger',AoLianLogger.default)
+
+    const logger = new AoLianLogger.default()
+
+    document.getElementById("login-btn").addEventListener("click", () => {
+        logger.login().then(()=> {
+            console.log('商业数字签名认证成功');
+        })
+    });
+  </script>
+</body>
+</html>

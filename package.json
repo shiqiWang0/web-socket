@@ -3,13 +3,22 @@
   "version": "1.0.0",
   "main": "login.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev:allServer": "concurrently \"npm run dev:webSocket\" \"npm run dev:server\"",
+    "dev:webSocket": "node server/aolian-ws-mock.js",
+    "dev:server": "node server/express-mock.js",
+    "build": "node build/build.js",
+    "dev": "node build/dev.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "bell",
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "concurrently": "^9.2.1",
     "esbuild": "^0.25.8"
+  },
+  "engines": {
+    "node": "20"
   }
 }

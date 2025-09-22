@@ -52,13 +52,13 @@ var AoLianLogger = (() => {
     });
   };
 
-  // login.js
+  // web/login.js
   var login_exports = {};
   __export(login_exports, {
     default: () => AoLianLogger
   });
 
-  // http.js
+  // web/http.js
   var http = {
     post: function(_0) {
       return __async(this, arguments, function* (url, data = {}, options = {}) {
@@ -84,7 +84,7 @@ var AoLianLogger = (() => {
   };
   var http_default = http;
 
-  // login.js
+  // web/login.js
   var AoLianLogger = class {
     constructor() {
       __publicField(this, "socket", null);
